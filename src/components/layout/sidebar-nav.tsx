@@ -34,6 +34,7 @@ import {
   BotMessageSquare,
   BarChart,
   GitBranch,
+  ClipboardList,
 } from 'lucide-react';
 import { FistIcon } from '@/components/icons';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -55,6 +56,7 @@ const menuItems = [
     icon: Dumbbell,
     subItems: [
       { href: '/workouts/log', label: 'Log Workout', icon: FilePlus },
+      { href: '/workouts/templates', label: 'Workout Templates', icon: ClipboardList },
       { href: '/workouts/tracker', label: 'Motion Tracker', icon: Video },
     ],
   },
@@ -182,7 +184,7 @@ export function SidebarNav() {
             </Tooltip>
           
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-            <span className="text-sm font-semibold text-primary-foreground">
+            <span className="text-sm font-semibold text-foreground">
               {user?.displayName || 'User'}
             </span>
             <span className="text-xs text-muted-foreground">{user?.email}</span>
