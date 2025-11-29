@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -90,8 +91,8 @@ export function SidebarNav() {
                       variant="ghost"
                     >
                       <item.icon />
-                      <span>{item.label}</span>
-                      <ChevronDown className="ml-auto size-4 shrink-0 transition-transform duration-200 group-data-[state=open]/button:rotate-180" />
+                      <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
+                      <ChevronDown className="ml-auto size-4 shrink-0 transition-transform duration-200 group-data-[state=open]/button:rotate-180 group-data-[collapsible=icon]:hidden" />
                     </SidebarMenuButton>
                   </CollapsibleTrigger>
                 </SidebarMenuItem>
@@ -115,7 +116,7 @@ export function SidebarNav() {
                 <Link href={item.href}>
                   <SidebarMenuButton isActive={pathname === item.href} tooltip={item.label} variant="ghost">
                     <item.icon />
-                    <span>{item.label}</span>
+                    <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
                   </SidebarMenuButton>
                 </Link>
               </SidebarMenuItem>
