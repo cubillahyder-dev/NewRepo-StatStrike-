@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -41,9 +42,14 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { cn } from '@/lib/utils';
 import React from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+import { useAuth } from '@/firebase';
+import { signOut } from 'firebase/auth';
+import { useToast } from '@/hooks/use-toast';
+import { useUser } from '@/firebase';
+
 
 const menuItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   {
     label: 'Workouts',
     icon: Dumbbell,
@@ -69,6 +75,29 @@ export function SidebarNav() {
   const pathname = usePathname();
   const avatar = PlaceHolderImages.find(img => img.id === 'avatar1');
   const { state } = useSidebar();
+  const auth = useAuth();
+  const { toast } = useToast();
+  const { user } = useUser();
+
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      toast({
+        title: 'Logged Out',
+        description: 'You have been successfully logged out.',
+      });
+      // Redirect handled by AuthStateChangeProvider
+    } catch (error) {
+      console.error('Logout Error:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Logout Failed',
+        description: 'An error occurred while logging out.',
+      });
+    }
+  };
+
 
   return (
     <>
@@ -139,30 +168,26 @@ export function SidebarNav() {
             <Tooltip>
                 <TooltipTrigger asChild>
                     <Avatar className="size-9">
-                        {avatar && <AvatarImage src={avatar.imageUrl} alt="User Avatar" />}
-                        <AvatarFallback>JD</AvatarFallback>
+                        {avatar && <AvatarImage src={user?.photoURL || avatar.imageUrl} alt="User Avatar" />}
+                        <AvatarFallback>{user?.email?.charAt(0).toUpperCase() || 'U'}</AvatarFallback>
                     </Avatar>
                 </TooltipTrigger>
-                {state === 'collapsed' && (
-                    <TooltipContent side="right">John Doe</TooltipContent>
-                )}
+                 <TooltipContent side="right">{user?.displayName || user?.email}</TooltipContent>
             </Tooltip>
           
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
             <span className="text-sm font-semibold text-primary-foreground">
-              John Doe
+              {user?.displayName || 'User'}
             </span>
-            <span className="text-xs text-muted-foreground">john.doe@example.com</span>
+            <span className="text-xs text-muted-foreground">{user?.email}</span>
           </div>
           <Tooltip>
             <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" className="ml-auto group-data-[collapsible=icon]:hidden">
+                 <Button variant="ghost" size="icon" className="ml-auto" onClick={handleLogout}>
                     <LogOut />
                 </Button>
             </TooltipTrigger>
-             {state === 'collapsed' && (
-                <TooltipContent side="right">Log Out</TooltipContent>
-            )}
+             <TooltipContent side="right">Log Out</TooltipContent>
           </Tooltip>
         </div>
       </SidebarFooter>
