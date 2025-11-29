@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "avatar1",
+      "description": "User avatar 1",
+      "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjQzNjgzMjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar2",
+      "description": "User avatar 2",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1570612861542-284f4c12e75f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBmYWNlfGVufDB8fHx8MTc2NDI5ODQ0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person face"
+    },
+    {
+      "id": "avatar3",
+      "description": "User avatar 3",
+      "imageUrl": "https://images.unsplash.com/photo-1557053908-4793c484d06f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2NDM3NDYyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "avatar4",
+      "description": "User avatar 4",
+      "imageUrl": "https://images.unsplash.com/photo-1639747280804-dd2d6b3d88ac?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc2NDMyNDQ2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man smiling"
+    },
+    {
+      "id": "workoutClip1",
+      "description": "Workout clip of someone boxing",
+      "imageUrl": "https://images.unsplash.com/photo-1637055667163-ad033183b329?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxib3hpbmclMjBneW18ZW58MHx8fHwxNzY0NDA2Njk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "boxing gym"
+    },
+    {
+      "id": "workoutClip2",
+      "description": "Workout clip of someone kicking a bag",
+      "imageUrl": "https://images.unsplash.com/photo-1525680996651-0222228be6f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdWF5JTIwdGhhaXxlbnwwfHx8fDE3NjQ0MDY2OTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "muay thai"
+    },
+    {
+      "id": "challengeKick",
+      "description": "Image for a kicking challenge",
+      "imageUrl": "https://images.unsplash.com/photo-1476525223214-c31ff100e1ae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYXJ0aWFsJTIwYXJ0c3xlbnwwfHx8fDE3NjQ0MDI1Mzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "martial arts"
+    },
+    {
+      "id": "challengeSpar",
+      "description": "Image for a sparring challenge",
+      "imageUrl": "https://images.unsplash.com/photo-1680022546558-550eaf22351e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzcGFycmluZyUyMG1tYXxlbnwwfHx8fDE3NjQ0MDY2OTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sparring mma"
+    },
+    {
+      "id": "challengeAbs",
+      "description": "Image for an abs challenge",
+      "imageUrl": "https://images.unsplash.com/photo-1518310383802-640c2de311b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmaXRuZXNzJTIwd29ya291dHxlbnwwfHx8fDE3NjQ0MDEwNDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fitness workout"
+    }
+  ]
 }
