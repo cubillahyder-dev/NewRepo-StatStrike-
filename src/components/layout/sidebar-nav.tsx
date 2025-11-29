@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   Sidebar,
+  useSidebar,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuItem,
@@ -39,6 +40,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { cn } from '@/lib/utils';
 import React from 'react';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 
 const menuItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -66,6 +68,7 @@ const menuItems = [
 export function SidebarNav() {
   const pathname = usePathname();
   const avatar = PlaceHolderImages.find(img => img.id === 'avatar1');
+  const { state } = useSidebar();
 
   return (
     <>
@@ -84,17 +87,23 @@ export function SidebarNav() {
             item.subItems ? (
               <Collapsible key={item.label} className="w-full">
                 <SidebarMenuItem className="relative">
-                  <CollapsibleTrigger asChild>
-                    <SidebarMenuButton
-                      className="group/button w-full justify-start"
-                      tooltip={item.label}
-                      variant="ghost"
-                    >
-                      <item.icon />
-                      <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
-                      <ChevronDown className="ml-auto size-4 shrink-0 transition-transform duration-200 group-data-[state=open]/button:rotate-180 group-data-[collapsible=icon]:hidden" />
-                    </SidebarMenuButton>
-                  </CollapsibleTrigger>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                       <CollapsibleTrigger asChild>
+                        <SidebarMenuButton
+                          className="group/button w-full justify-start"
+                          variant="ghost"
+                        >
+                          <item.icon />
+                          <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
+                          <ChevronDown className="ml-auto size-4 shrink-0 transition-transform duration-200 group-data-[state=open]/button:rotate-180 group-data-[collapsible=icon]:hidden" />
+                        </SidebarMenuButton>
+                      </CollapsibleTrigger>
+                    </TooltipTrigger>
+                    {state === 'collapsed' && (
+                        <TooltipContent side="right">{item.label}</TooltipContent>
+                    )}
+                  </Tooltip>
                 </SidebarMenuItem>
                 <CollapsibleContent asChild>
                   <SidebarMenuSub>
@@ -127,19 +136,34 @@ export function SidebarNav() {
 
       <SidebarFooter className="border-t">
         <div className="flex items-center gap-3 p-2">
-          <Avatar className="size-9">
-            {avatar && <AvatarImage src={avatar.imageUrl} alt="User Avatar" />}
-            <AvatarFallback>JD</AvatarFallback>
-          </Avatar>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <Avatar className="size-9">
+                        {avatar && <AvatarImage src={avatar.imageUrl} alt="User Avatar" />}
+                        <AvatarFallback>JD</AvatarFallback>
+                    </Avatar>
+                </TooltipTrigger>
+                {state === 'collapsed' && (
+                    <TooltipContent side="right">John Doe</TooltipContent>
+                )}
+            </Tooltip>
+          
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
             <span className="text-sm font-semibold text-primary-foreground">
               John Doe
             </span>
             <span className="text-xs text-muted-foreground">john.doe@example.com</span>
           </div>
-          <Button variant="ghost" size="icon" className="ml-auto group-data-[collapsible=icon]:hidden">
-            <LogOut />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+                <Button variant="ghost" size="icon" className="ml-auto group-data-[collapsible=icon]:hidden">
+                    <LogOut />
+                </Button>
+            </TooltipTrigger>
+             {state === 'collapsed' && (
+                <TooltipContent side="right">Log Out</TooltipContent>
+            )}
+          </Tooltip>
         </div>
       </SidebarFooter>
     </>
