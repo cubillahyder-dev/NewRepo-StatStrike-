@@ -107,7 +107,6 @@ export function SidebarNav() {
           Stat Strike
         </h1>
         <div className="flex-1" />
-        <SidebarTrigger className="hidden md:flex" />
       </SidebarHeader>
 
       <SidebarContent>
@@ -152,10 +151,17 @@ export function SidebarNav() {
             ) : (
               <SidebarMenuItem key={item.href}>
                 <Link href={item.href}>
-                  <SidebarMenuButton isActive={pathname === item.href} tooltip={item.label} variant="ghost">
-                    <item.icon />
-                    <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
-                  </SidebarMenuButton>
+                   <Tooltip>
+                    <TooltipTrigger asChild>
+                      <SidebarMenuButton isActive={pathname === item.href} variant="ghost">
+                        <item.icon />
+                        <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
+                      </SidebarMenuButton>
+                    </TooltipTrigger>
+                     {state === 'collapsed' && (
+                        <TooltipContent side="right">{item.label}</TooltipContent>
+                    )}
+                  </Tooltip>
                 </Link>
               </SidebarMenuItem>
             )
