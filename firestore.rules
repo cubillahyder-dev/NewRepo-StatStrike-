@@ -1,0 +1,168 @@
+/**
+ * This Firestore Security Ruleset enforces a strict user-ownership model for the Stat Strike application.
+ *
+ * Core Philosophy:
+ * The security model is centered around user privacy and control. Users have exclusive create, read, update,
+ * and delete (CRUD) access to their own data, such as workout logs, challenges they've joined, and AI-generated plans.
+ * All user-specific data is strictly segregated and inaccessible to other users.
+ *
+ * Data Structure:
+ * All private user data is hierarchically organized under the `/users/{userId}` path. This structure allows
+ * for simple and highly performant security rules based on the user's authenticated ID (`request.auth.uid`).
+ * Publicly accessible data, like global challenges, is stored in a separate top-level collection (`/challenges`).
+ *
+ * Key Security Decisions:
+ * - Default Deny: All access is denied by default. Rules only grant permissions explicitly.
+ * - User Data Isolation: A user can only access documents where the `{userId}` in the path matches their own UID.
+ * - No User Listing: Listing the entire `/users` collection is prohibited to protect user privacy and prevent data scraping.
+ * - Public Read-Only Content: The `/challenges` collection is readable by anyone but cannot be modified by clients,
+ *   ensuring that this content is managed securely (e.g., by backend admin processes).
+ * - Follower Model: Follower lists are public, but only an authenticated user can create a "follow" action for themselves,
+ *   and either the follower or the person being followed can remove that relationship.
+ *
+ * Denormalization for Authorization:
+ * The ruleset relies on path-based security, a form of denormalization. By placing a user's data in a
+ * subcollection under their unique ID (`/users/{userId}/...`), we avoid costly and slow `get()` calls to other
+ * documents to verify ownership. Fields like `userProfileId` are also enforced on creation to ensure
+ * relational integrity between a user and their sub-collection documents.
+ *
+ * Structural Segregation:
+ * The data model separates private user-owned data (e.g., `/users/{userId}/workoutLogs`) from public,
+ * read-only data (`/challenges`). This separation is more secure and performant than using flags within a
+ * single collection, especially for list operations.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper Functions for reused logic
+    
+    /**
+     * Checks if a user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Validates if the requesting user's ID matches the provided userId.
+     * This is the core of the user-ownership model.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks if a document currently exists in Firestore.
+     * Crucial for protecting against writes on non-existent paths.
+     */
+    function isExistingDoc() {
+      return resource != null;
+    }
+
+    /**
+     * A convenient combination of isOwner and isExistingDoc for update/delete operations.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && isExistingDoc();
+    }
+
+    /**
+     * UserProfile (`/users/{userId}`)
+     * @description A user can manage their own profile but cannot see or list other profiles.
+     * @path /users/{userId}
+     * @allow (create) An authenticated user with UID 'user_abc' creating their own profile at `/users/user_abc`.
+     * @deny (get) User 'user_abc' trying to read `/users/user_xyz`.
+     * @deny (list) Any user trying to list all documents in the `/users` collection.
+     * @principle Restricts access to a user's own data tree and enforces self-creation.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * WorkoutLog (`/users/{userId}/workoutLogs/{workoutLogId}`)
+       * @description A user can manage their own workout logs.
+       * @path /users/{userId}/workoutLogs/{workoutLogId}
+       * @allow (create) User 'user_abc' creating a workout log at `/users/user_abc/workoutLogs/log_123`.
+       * @deny (update) User 'user_abc' trying to update a log at `/users/user_xyz/workoutLogs/log_456`.
+       * @principle Enforces document ownership for all operations within a user's private subcollection.
+       */
+      match /workoutLogs/{workoutLogId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userProfileId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userProfileId == resource.data.userProfileId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * UserChallenge (`/users/{userId}/userChallenges/{userChallengeId}`)
+       * @description A user can manage their participation in challenges.
+       * @path /users/{userId}/userChallenges/{userChallengeId}
+       * @allow (get) User 'user_abc' reading their challenge progress at `/users/user_abc/userChallenges/challenge_123`.
+       * @deny (list) User 'user_abc' trying to list challenges for `/users/user_xyz`.
+       * @principle Enforces document ownership for all operations within a user's private subcollection.
+       */
+      match /userChallenges/{userChallengeId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userProfileId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userProfileId == resource.data.userProfileId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * AIWorkoutPlan (`/users/{userId}/aiWorkoutPlans/{aiWorkoutPlanId}`)
+       * @description A user can manage their own AI-generated workout plans.
+       * @path /users/{userId}/aiWorkoutPlans/{aiWorkoutPlanId}
+       * @allow (delete) User 'user_abc' deleting their plan at `/users/user_abc/aiWorkoutPlans/plan_123`.
+       * @deny (create) User 'user_abc' trying to create a plan for `/users/user_xyz`.
+       * @principle Enforces document ownership for all operations within a user's private subcollection.
+       */
+      match /aiWorkoutPlans/{aiWorkoutPlanId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userProfileId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userProfileId == resource.data.userProfileId;
+        allow delete: if isExistingOwner(userId);
+      }
+
+      /**
+       * Follower (`/users/{userId}/followers/{followerId}`)
+       * @description Controls the follower/following social graph. Follower lists are public.
+       * @path /users/{followedId}/followers/{followerId}
+       * @allow (create) User 'user_abc' following user 'user_xyz' by writing a doc to `/users/user_xyz/followers/user_abc`.
+       * @allow (get) Any user reading the list of followers for user 'user_xyz' at `/users/user_xyz/followers`.
+       * @deny (create) User 'user_abc' trying to make user 'user_123' follow 'user_xyz'. Only 'user_123' can do that.
+       * @principle Allows public reads for social features while securing writes to the acting user.
+       */
+      match /followers/{followerId} {
+        allow get: if true;
+        allow list: if true;
+        allow create: if isSignedIn() && request.auth.uid == followerId && request.resource.data.followerId == followerId && request.resource.data.followedId == userId;
+        allow update: if false;
+        allow delete: if isSignedIn() && isExistingDoc() && (request.auth.uid == followerId || request.auth.uid == userId);
+      }
+    }
+
+    /**
+     * Challenge (`/challenges/{challengeId}`)
+     * @description Publicly readable collection of fitness challenges. Writes are disabled for clients.
+     * @path /challenges/{challengeId}
+     * @allow (get) Any user, signed in or not, reading a challenge document.
+     * @deny (create) Any client trying to create a new challenge document.
+     * @principle Provides public, read-only access to global data. Assumes writes are handled by a trusted backend/admin process.
+     */
+    match /challenges/{challengeId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

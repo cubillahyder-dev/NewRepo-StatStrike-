@@ -1,0 +1,363 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile in the Stat Strike application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's chosen username."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "dateJoined": {
+          "type": "string",
+          "description": "The date and time the user joined the application.",
+          "format": "date-time"
+        },
+        "profilePictureUrl": {
+          "type": "string",
+          "description": "URL of the user's profile picture.",
+          "format": "uri"
+        },
+        "beltLevel": {
+          "type": "string",
+          "description": "The user's current martial arts belt level."
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "fullName",
+        "dateJoined"
+      ]
+    },
+    "WorkoutLog": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "WorkoutLog",
+      "type": "object",
+      "description": "Represents a workout log entry.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the WorkoutLog entry."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N WorkoutLog)"
+        },
+        "workoutDate": {
+          "type": "string",
+          "description": "Date of the workout.",
+          "format": "date-time"
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Duration of the workout in minutes."
+        },
+        "rounds": {
+          "type": "number",
+          "description": "Number of rounds in the workout."
+        },
+        "drills": {
+          "type": "string",
+          "description": "Description of the drills performed during the workout."
+        },
+        "rpe": {
+          "type": "number",
+          "description": "Rate of perceived exertion (RPE) for the workout."
+        }
+      },
+      "required": [
+        "id",
+        "userProfileId",
+        "workoutDate",
+        "durationMinutes"
+      ]
+    },
+    "Challenge": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Challenge",
+      "type": "object",
+      "description": "Represents a fitness challenge.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Challenge."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the challenge."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the challenge."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date of the challenge.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End date of the challenge.",
+          "format": "date-time"
+        },
+        "goal": {
+          "type": "string",
+          "description": "The goal of the challenge (e.g., '500 Kicks')."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "startDate",
+        "endDate",
+        "goal"
+      ]
+    },
+    "UserChallenge": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserChallenge",
+      "type": "object",
+      "description": "Represents a user's participation in a challenge.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserChallenge entry."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N UserChallenge)"
+        },
+        "challengeId": {
+          "type": "string",
+          "description": "Reference to Challenge. (Relationship: Challenge 1:N UserChallenge)"
+        },
+        "progress": {
+          "type": "number",
+          "description": "The user's current progress in the challenge."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Indicates whether the user has completed the challenge."
+        }
+      },
+      "required": [
+        "id",
+        "userProfileId",
+        "challengeId",
+        "progress",
+        "completed"
+      ]
+    },
+    "AIWorkoutPlan": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AIWorkoutPlan",
+      "type": "object",
+      "description": "Represents an AI-generated workout plan.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AIWorkoutPlan."
+        },
+        "userProfileId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N AIWorkoutPlan)"
+        },
+        "generatedDate": {
+          "type": "string",
+          "description": "Date the workout plan was generated.",
+          "format": "date-time"
+        },
+        "workoutDetails": {
+          "type": "string",
+          "description": "Detailed description of the workout plan, including exercises, sets, and reps."
+        },
+        "goals": {
+          "type": "string",
+          "description": "The goals used to generate the workout plan"
+        },
+        "priorExercises": {
+          "type": "string",
+          "description": "Information on prior exercises used to generate workout plan"
+        }
+      },
+      "required": [
+        "id",
+        "userProfileId",
+        "generatedDate",
+        "workoutDetails"
+      ]
+    },
+    "Follower": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Follower",
+      "type": "object",
+      "description": "Represents a follower relationship between users.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Follower relationship."
+        },
+        "followerId": {
+          "type": "string",
+          "description": "Reference to UserProfile (the follower)."
+        },
+        "followedId": {
+          "type": "string",
+          "description": "Reference to UserProfile (the user being followed)."
+        },
+        "followDate": {
+          "type": "string",
+          "description": "Date the follow relationship was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "followerId",
+        "followedId",
+        "followDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}/userProfile",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information. Secured via path-based ownership.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/workoutLogs/{workoutLogId}",
+        "definition": {
+          "entityName": "WorkoutLog",
+          "schema": {
+            "$ref": "#/backend/entities/WorkoutLog"
+          },
+          "description": "Stores workout logs for each user. Secured via path-based ownership.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "workoutLogId",
+              "description": "The unique identifier of the workout log."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/challenges/{challengeId}",
+        "definition": {
+          "entityName": "Challenge",
+          "schema": {
+            "$ref": "#/backend/entities/Challenge"
+          },
+          "description": "Stores challenge information. Publicly readable.",
+          "params": [
+            {
+              "name": "challengeId",
+              "description": "The unique identifier of the challenge."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/userChallenges/{userChallengeId}",
+        "definition": {
+          "entityName": "UserChallenge",
+          "schema": {
+            "$ref": "#/backend/entities/UserChallenge"
+          },
+          "description": "Stores user's participation in challenges. Secured via path-based ownership.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "userChallengeId",
+              "description": "The unique identifier of the user challenge."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/aiWorkoutPlans/{aiWorkoutPlanId}",
+        "definition": {
+          "entityName": "AIWorkoutPlan",
+          "schema": {
+            "$ref": "#/backend/entities/AIWorkoutPlan"
+          },
+          "description": "Stores AI-generated workout plans for each user. Secured via path-based ownership.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "aiWorkoutPlanId",
+              "description": "The unique identifier of the AI workout plan."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/followers/{followerId}",
+        "definition": {
+          "entityName": "Follower",
+          "schema": {
+            "$ref": "#/backend/entities/Follower"
+          },
+          "description": "Stores follower relationships for each user. Secured via path-based ownership.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "followerId",
+              "description": "The unique identifier of the follower relationship."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure Authorization Independence, support the required QAPs (Rules Are Not Filters), and maintain data clarity. User-owned data is stored under the `/users/{userId}` path, and collaborative data utilizes membership maps. Explicit state modeling and semantic naming conventions are used throughout.\n\n*   **User Profiles:** User profiles are stored in `/users/{userId}/userProfile`. This allows for easy, path-based security rules based on `request.auth.uid == userId`.\n*   **Workout Logs:** Workout logs are stored as subcollections under user profiles (`/users/{userId}/workoutLogs/{workoutLogId}`). This enforces that only the user can access their own workout logs.\n*   **Challenges:** Challenges are stored in the `/challenges/{challengeId}` collection. Anyone can read challenges.\n*   **User Challenges:** User challenges, representing a user's participation in a challenge, are stored in `/users/{userId}/userChallenges/{userChallengeId}`. This provides path-based ownership. \n*   **AI Workout Plans:** AI workout plans are stored under `/users/{userId}/aiWorkoutPlans/{aiWorkoutPlanId}`. This maintains the 1:N relationship and ensures the user owns the workout plan.\n*   **Followers:** Follower relationships are stored in `/users/{userId}/followers/{followerId}`. This allows you to get all the followers for a given user, making it easy to display the follower list on a UserProfile page.\n\n**Authorization Independence:**\n\nAuthorization Independence is achieved by using path-based ownership for user-specific data and avoiding `get()` calls in the security rules. For example, to secure the `workoutLogs` subcollection, the rule simply checks if `request.auth.uid == userId` in the path `/users/{userId}/workoutLogs/{workoutLogId}`. This eliminates the need to fetch the user profile to determine ownership.\n\n**QAPs (Rules Are Not Filters):**\n\nThe structure enables secure `list` operations. Each top-level collection either contains data with homogenous security requirements (e.g., only admins can create challenges), or implements path-based ownership, ensuring that `list` operations only return the data the user is authorized to access."
+  }
+}
