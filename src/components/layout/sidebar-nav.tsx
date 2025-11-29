@@ -103,7 +103,7 @@ export function SidebarNav() {
     <>
       <SidebarHeader className="flex items-center gap-2">
         <FistIcon className="size-8 text-primary" />
-        <h1 className="text-xl font-bold text-primary-foreground group-data-[collapsible=icon]:hidden">
+        <h1 className="text-xl font-bold text-primary group-data-[collapsible=icon]:hidden">
           Stat Strike
         </h1>
         <div className="flex-1" />
