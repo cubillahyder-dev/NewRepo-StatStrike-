@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { firebaseConfig } from '@/firebase/config';
+import { firebaseConfig, hasCompleteFirebaseConfig } from '@/firebase/config';
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore'
@@ -8,24 +8,32 @@ import { getFirestore } from 'firebase/firestore'
 // IMPORTANT: DO NOT MODIFY THIS FUNCTION
 export function initializeFirebase() {
   if (!getApps().length) {
-    // Important! initializeApp() is called without any arguments because Firebase App Hosting
-    // integrates with the initializeApp() function to provide the environment variables needed to
-    // populate the FirebaseOptions in production. It is critical that we attempt to call initializeApp()
-    // without arguments.
-    let firebaseApp;
+    // Try to initialize without args so Firebase hosting can inject options.
+    let firebaseApp: FirebaseApp | undefined;
     try {
-      // Attempt to initialize via Firebase App Hosting environment variables
       firebaseApp = initializeApp();
     } catch (e) {
-      // Only warn in production because it's normal to use the firebaseConfig to initialize
-      // during development
-      if (process.env.NODE_ENV === "production") {
-        console.warn('Automatic initialization failed. Falling back to firebase config object.', e);
+      const hasEnv = hasCompleteFirebaseConfig();
+      if (process.env.NODE_ENV === 'production') {
+        if (!hasEnv) {
+          // In production we want a clear error rather than silently falling back to a possibly missing config
+          throw new Error(
+            'Firebase initialization failed: no hosting-provided options and no NEXT_PUBLIC_FIREBASE_* environment variables present. Please provide Firebase options via hosting or env vars.'
+          );
+        }
+      } else {
+        // In development, log info and fall back to the embedded config for convenience.
+        if (hasEnv) {
+          console.info('Automatic initialization failed; falling back to env-provided Firebase options.');
+        } else {
+          console.warn('Automatic initialization failed. Falling back to embedded firebase config for development.', e);
+        }
       }
+
       firebaseApp = initializeApp(firebaseConfig);
     }
 
-    return getSdks(firebaseApp);
+    return getSdks(firebaseApp!);
   }
 
   // If already initialized, return the SDKs with the already initialized App

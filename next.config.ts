@@ -2,6 +2,11 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
+  // Set Turbopack root and output tracing root to avoid workspace-root ambiguity
+  turbopack: {
+    root: __dirname,
+  },
+  outputFileTracingRoot: __dirname,
   typescript: {
     ignoreBuildErrors: true,
   },
