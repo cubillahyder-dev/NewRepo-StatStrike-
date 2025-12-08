@@ -86,3 +86,19 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+/* Mobile Navigation Styles */
+@media (max-width: 768px) {
+  main {
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* Smooth transitions for mobile nav items */
+[data-sidebar] nav button {
+  transition: all 0.2s ease-in-out;
+}
+
+[data-sidebar] nav button:active {
+  transform: scale(0.95);
+}

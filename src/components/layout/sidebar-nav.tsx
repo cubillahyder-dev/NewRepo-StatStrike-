@@ -122,7 +122,7 @@ export function SidebarNav() {
                        <CollapsibleTrigger asChild>
                         <SidebarMenuButton
                           className="group/button w-full justify-start"
-                          variant="ghost"
+                          variant="default"
                         >
                           <item.icon />
                           <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
@@ -155,7 +155,7 @@ export function SidebarNav() {
                 <Link href={item.href}>
                    <Tooltip>
                     <TooltipTrigger asChild>
-                      <SidebarMenuButton isActive={pathname === item.href} variant="ghost">
+                      <SidebarMenuButton isActive={pathname === item.href} variant="default">
                         <item.icon />
                         <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
                       </SidebarMenuButton>

@@ -44,8 +44,9 @@ export function WorkoutGeneratorForm() {
     },
   });
 
-  function onSubmit(values: PersonalizedWorkoutPlanInput) {
-    execute(values);
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    // Ensure `otherParameters` is always a string to match the server input schema
+    execute({ ...(values as PersonalizedWorkoutPlanInput), otherParameters: values.otherParameters ?? '' });
   }
 
   return (

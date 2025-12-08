@@ -115,7 +115,7 @@ export default function WorkoutLogPage() {
                 name="rpe"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Rate of Perceived Exertion (RPE): {field.value[0]}</FormLabel>
+                    <FormLabel>Rate of Perceived Exertion (RPE): {field.value?.[0] ?? ''}</FormLabel>
                     <FormControl>
                       <Slider
                         min={1}
