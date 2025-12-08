@@ -37,7 +37,7 @@ export default function LandingPage() {
       </header>
       <main className="flex-1">
         <section className="space-y-6 pb-8 pt-6 md:pb-12 md:pt-10 lg:py-32">
-          <div className="container flex max-w-[64rem] flex-col items-center gap-4 text-center">
+          <div className="container flex max-w-[64rem] flex-col items-start gap-4 text-left">
             <h1 className="font-bold text-3xl sm:text-5xl md:text-6xl lg:text-7xl">
               The Ultimate Training Companion for Martial Artists
             </h1>
@@ -53,7 +53,7 @@ export default function LandingPage() {
           id="features"
           className="container space-y-6 bg-slate-50/5 dark:bg-card py-8 md:py-12 lg:py-24 rounded-lg"
         >
-          <div className="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
+          <div className="mx-auto flex max-w-[58rem] flex-col items-start space-y-4 text-left">
             <h2 className="font-bold text-2xl leading-[1.1] sm:text-3xl md:text-4xl">
               Features
             </h2>
@@ -61,7 +61,7 @@ export default function LandingPage() {
               Stat Strike is packed with features to help you become a better martial artist.
             </p>
           </div>
-          <div className="mx-auto grid justify-center gap-4 sm:grid-cols-2 md:max-w-[64rem] md:grid-cols-3">
+          <div className="mx-auto grid justify-start gap-4 sm:grid-cols-2 md:max-w-[64rem] md:grid-cols-3">
             <div className="relative overflow-hidden rounded-lg border bg-background p-2">
               <div className="flex h-[180px] flex-col justify-between rounded-md p-6">
                 <div className="space-y-2">
