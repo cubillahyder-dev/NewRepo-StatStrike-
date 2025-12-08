@@ -17,3 +17,5 @@ Automatic initialization failed; falling back to env-provided Firebase options.
  ✓ Compiled /dashboard in 950ms
  GET /dashboard 200 in 1003ms
  GET /dashboard 200 in 1006ms
+ GET /dashboard 200 in 162ms
+ ⚠ Found a change in next.config.ts. Restarting the server to apply the changes...
